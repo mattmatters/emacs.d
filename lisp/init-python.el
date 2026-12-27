@@ -20,17 +20,14 @@
   "Return the project's own ruff if it has one, else the one on `exec-path'."
   (if-let* ((root (locate-dominating-file default-directory ".venv/bin/ruff")))
       (expand-file-name ".venv/bin/ruff" root)
-    ;; mise's shims exist everywhere but fail in projects that don't set a version
-    (let ((exec-path (seq-remove (lambda (dir)
-                                   (and dir (string-suffix-p "/mise/shims" (directory-file-name dir))))
-                                 exec-path)))
-      (executable-find "ruff"))))
+    (m/executable-find "ruff")))
 
 (defun m/ruff-server-command (&rest _)
   (list (or (m/ruff-executable) "ruff") "server"))
 
 (defun m/ruff-maybe-eglot ()
   (when (m/ruff-executable)
+    (local-set-key (kbd "C-c f") #'eglot-format)
     (eglot-ensure)))
 
 (with-eval-after-load 'eglot
