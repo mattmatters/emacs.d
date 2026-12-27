@@ -1,4 +1,4 @@
-;;; init-vue --- Summary
+;;; init-vue.el --- Summary -*- lexical-binding: t -*-
 
 ;;; Commentary:
 ;;; Just help out a bit with vue mode

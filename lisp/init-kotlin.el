@@ -1,4 +1,4 @@
-;;; init-kotlin --- Summary
+;;; init-kotlin.el --- Summary -*- lexical-binding: t -*-
 
 ;;; Commentary:
 ;;; Pretty Basic

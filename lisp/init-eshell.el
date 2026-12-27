@@ -1,4 +1,4 @@
-;;; init-eshell.el --- Summary
+;;; init-eshell.el --- Summary -*- lexical-binding: t -*-
 
 ;;; Commentary:
 ;;; Some stuff for working with eshell

@@ -1,4 +1,4 @@
-;;; init-swift --- Summary
+;;; init-swift.el --- Summary -*- lexical-binding: t -*-
 
 ;;; Commentary:
 ;;; Pretty Basic
