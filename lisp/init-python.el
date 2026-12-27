@@ -16,12 +16,6 @@
 
 (require-package 'pip-requirements)
 
-(when (maybe-require-package 'flymake-ruff)
-  (defun sanityinc/flymake-ruff-maybe-enable ()
-    (when (executable-find "ruff")
-      (flymake-ruff-load)))
-  (add-hook 'python-mode-hook 'sanityinc/flymake-ruff-maybe-enable))
-
 (maybe-require-package 'ruff-format)
 (defvar ruff-fix-command "ruff" "Ruff executable for `ruff-fix-on-save-mode'.")
 (reformatter-define ruff-fix
