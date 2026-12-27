@@ -13,7 +13,7 @@
 ;;    '(phpcbf-executable "~/.config/composer/vendor/bin/phpcbf")
 ;;    '(phpcbf-standard "PSR2"))
 ;;   (after-load 'php-mode
-;;     (add-hook 'php-mode-hook (lambda () (local-set-key (kbd "C-i f") #'phpcbf)))))
+;;     (add-hook 'php-mode-hook (lambda () (local-set-key (kbd "C-c f") #'phpcbf)))))
 
 (provide 'init-php)
 ;;; init-php.el ends here

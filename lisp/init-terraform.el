@@ -13,7 +13,7 @@
       (reformatter-define terraform-format
         :program "terraform" :args '("fmt" "-")))
     (add-hook 'terraform-mode-hook
-              (lambda () (local-set-key (kbd "C-i f") #'terraform-format-buffer))))
+              (lambda () (local-set-key (kbd "C-c f") #'terraform-format-buffer))))
   )
 
 (with-eval-after-load 'eglot

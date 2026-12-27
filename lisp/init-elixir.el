@@ -34,10 +34,10 @@
 
 ;; Format kbd (I might want to move this to just after eglot loads)
 (add-hook 'elixir-ts-mode-hook
-          (lambda () (local-set-key (kbd "C-i f") #'eglot-format)))
+          (lambda () (local-set-key (kbd "C-c f") #'eglot-format)))
 
 (add-hook 'heex-ts-mode-hook
-          (lambda () (local-set-key (kbd "C-i f") #'eglot-format)))
+          (lambda () (local-set-key (kbd "C-c f") #'eglot-format)))
 
 (provide 'init-elixir)
 ;;; init-elixir.el ends here

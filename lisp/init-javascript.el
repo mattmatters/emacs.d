@@ -79,14 +79,14 @@
 (add-hook 'typescript-ts-base-mode-hook
           (lambda () (when (executable-find "prettier")
                   (prettier-mode 1)
-                  (local-set-key (kbd "C-i f") #'prettier-prettify))))
+                  (local-set-key (kbd "C-c f") #'prettier-prettify))))
 
 (add-hook 'js2-mode-hook 'prettier-mode)
 (add-hook 'js2-mode-hook
-          (lambda () (local-set-key (kbd "C-i f") #'prettier-prettify)))
+          (lambda () (local-set-key (kbd "C-c f") #'prettier-prettify)))
 (add-hook 'js-mode-hook 'prettier-mode)
 (add-hook 'js-mode-hook
-          (lambda () (local-set-key (kbd "C-i f") #'prettier-prettify)))
+          (lambda () (local-set-key (kbd "C-c f") #'prettier-prettify)))
 
 (setq-default prettier-prettify-on-save-flag nil)
 
