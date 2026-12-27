@@ -280,8 +280,7 @@ typical word processor."
 (setq org-clock-out-remove-zero-time-clocks t)
 
 ;; Show clock sums as hours and minutes, not "n days" etc.
-(setq org-time-clocksum-format
-      '(:hours "%d" :require-hours t :minutes ":%02d" :require-minutes t))
+(setq org-duration-format 'h:mm)
 
 
 

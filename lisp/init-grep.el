@@ -14,10 +14,5 @@
     (define-key grep-mode-map key 'wgrep-change-to-wgrep-mode)))
 
 
-(when (and (executable-find "rg")
-           (maybe-require-package 'rg))
-  (global-set-key (kbd "M-?") 'rg-project))
-
-
 (provide 'init-grep)
 ;;; init-grep.el ends here
