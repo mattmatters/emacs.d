@@ -2,10 +2,14 @@
 ;;; Commentary:
 ;;; Code:
 
-(when (maybe-require-package 'origami)
-  (with-eval-after-load 'origami
-    (define-key origami-mode-map (kbd "C-c f") 'origami-recursively-toggle-node)
-    (define-key origami-mode-map (kbd "C-c F") 'origami-toggle-all-nodes)))
+(add-hook 'prog-mode-hook 'hs-minor-mode)
+(add-hook 'yaml-ts-mode-hook 'hs-minor-mode)
+(add-hook 'heex-ts-mode-hook 'hs-minor-mode)
+(setq hs-show-indicators t)
+
+(with-eval-after-load 'hideshow
+  (define-key hs-minor-mode-map (kbd "C-c z") 'hs-cycle)
+  (define-key hs-minor-mode-map (kbd "C-c Z") 'hs-toggle-all))
 
 
 (provide 'init-folding)
