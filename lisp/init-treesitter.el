@@ -73,7 +73,6 @@ Return a list of languages seen along the way."
             tsx-ts-mode typescript-ts-mode yaml-ts-mode))
   ;; Emacs only remaps its own mode names, so cover the others we use
   (dolist (remap '((js-mode . js-ts-mode)
-                   (js2-mode . js-ts-mode)
                    (json-mode . json-ts-mode)
                    (toml-mode . toml-ts-mode)))
     (add-to-list 'major-mode-remap-alist remap)))
