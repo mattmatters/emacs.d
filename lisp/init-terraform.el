@@ -11,7 +11,7 @@
     ;; so I redefine `terraform-format-on-save-mode' here.
     (when (maybe-require-package 'reformatter)
       (reformatter-define terraform-format
-        :program "terraform" :args '("fmt" "-")))
+        :program (or (m/executable-find "tofu") "terraform") :args '("fmt" "-")))
     (add-hook 'terraform-mode-hook
               (lambda () (local-set-key (kbd "C-c f") #'terraform-format-buffer))))
   )

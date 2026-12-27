@@ -8,7 +8,8 @@
 
 ;;; Basic js-mode setup
 
-(add-to-list 'auto-mode-alist '("\\.\\(m?js\\|es6\\)\\(\\.erb\\)?\\'" . js-mode))
+(add-to-list 'auto-mode-alist '("\\.\\([cm]?js\\|es6\\)\\(\\.erb\\)?\\'" . js-mode))
+(add-to-list 'auto-mode-alist '("\\.jsonc\\'" . json-ts-mode))
 
 (with-eval-after-load 'js
   (sanityinc/major-mode-lighter 'js-mode "JS")
@@ -20,6 +21,7 @@
 
 ;;; Basic typescript-mode setup
 
+(add-to-list 'auto-mode-alist '("\\.[cm]ts\\'" . typescript-ts-mode))
 (setq-default typescript-indent-level 2)
 (add-hook 'typescript-ts-base-mode-hook 'add-node-modules-path)
 
