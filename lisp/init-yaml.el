@@ -2,9 +2,8 @@
 ;;; Commentary:
 ;;; Code:
 
-(when (maybe-require-package 'yaml-mode)
-  (add-auto-mode 'yaml-mode "\\.yml\\.erb\\'")
-  (add-hook 'yaml-mode-hook 'goto-address-prog-mode))
+(add-auto-mode 'yaml-ts-mode "\\.ya?ml\\.erb\\'")
+(add-hook 'yaml-ts-mode-hook 'goto-address-prog-mode)
 
 
 (provide 'init-yaml)

@@ -4,7 +4,7 @@
 
 ;;; Colourise CSS colour literals
 (when (maybe-require-package 'rainbow-mode)
-  (dolist (hook '(css-mode-hook html-mode-hook sass-mode-hook))
+  (dolist (hook '(css-base-mode-hook html-mode-hook sass-mode-hook))
     (add-hook hook 'rainbow-mode)))
 
 
@@ -57,7 +57,7 @@
 ;;; Use eldoc for syntax hints
 (require-package 'css-eldoc)
 (autoload 'turn-on-css-eldoc "css-eldoc")
-(add-hook 'css-mode-hook 'turn-on-css-eldoc)
+(add-hook 'css-base-mode-hook 'turn-on-css-eldoc)
 
 
 (provide 'init-css)
