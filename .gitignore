@@ -41,6 +41,7 @@ site-lisp/package/
 /ditaa*.jar
 /ido.last
 /recentf
+/recentf.eld
 /viper
 /projectile-bookmarks.eld
 /anaconda-mode/
