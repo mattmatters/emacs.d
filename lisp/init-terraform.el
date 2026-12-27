@@ -16,14 +16,18 @@
               (lambda () (local-set-key (kbd "C-c f") #'terraform-format-buffer))))
   )
 
-(with-eval-after-load 'eglot
-  (push `((terraform-mode)
-          . ,(eglot-alternatives
-              '(("terraform-ls" "serve")
-                ("tofu-ls" "serve"))))
-        eglot-server-programs))
+;; tofu-ls needs to know which files are tfvars
+(define-derived-mode m/tfvars-mode terraform-mode "Tfvars")
+(add-to-list 'auto-mode-alist '("\\.tfvars\\'" . m/tfvars-mode))
+(add-to-list 'auto-mode-alist '("\\.tofu\\'" . terraform-mode))
 
-(reformatter-define tofu-fmt :program "tofu" :args '("fmt" "-"))
+;; mise use -g aqua:opentofu/tofu-ls
+(add-hook 'terraform-mode-hook 'eglot-ensure)
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '(((m/tfvars-mode :language-id "opentofu-vars")
+                  (terraform-mode :language-id "opentofu"))
+                 . ("tofu-ls" "serve"))))
 
 (provide 'init-terraform)
 ;;; init-terraform.el ends here
