@@ -63,33 +63,22 @@ Return a list of languages seen along the way."
              (fboundp ts-mode))
     (add-to-list 'major-mode-remap-alist (cons non-ts-mode ts-mode))))
 
-;; Ensure treesitter grammars exist
-;; Some of these are source from https://github.com/mickeynp/combobulate, we could probably check if they are still the best to use
-(setq treesit-language-source-alist
-      '((css . ("https://github.com/tree-sitter/tree-sitter-css" "v0.20.0"))
-        (eex "https://github.com/connorlay/tree-sitter-eex")
-        (elixir . ("https://github.com/elixir-lang/tree-sitter-elixir" "v0.3.4" "src"))
-        (go . ("https://github.com/tree-sitter/tree-sitter-go" "v0.20.0"))
-        (heex . ("https://github.com/phoenixframework/tree-sitter-heex" "v0.8.0"))
-        (html . ("https://github.com/tree-sitter/tree-sitter-html" "v0.20.1"))
-        (javascript . ("https://github.com/tree-sitter/tree-sitter-javascript" "v0.20.1" "src"))
-        (json . ("https://github.com/tree-sitter/tree-sitter-json" "v0.20.2"))
-        (python . ("https://github.com/tree-sitter/tree-sitter-python" "v0.20.4"))
-        (rust . ("https://github.com/tree-sitter/tree-sitter-rust" "v0.21.2"))
-        (toml "https://github.com/tree-sitter/tree-sitter-toml")
-        (tsx . ("https://github.com/tree-sitter/tree-sitter-typescript" "v0.20.3" "tsx/src"))
-        (typescript . ("https://github.com/tree-sitter/tree-sitter-typescript" "v0.20.3" "typescript/src"))
-        (yaml . ("https://github.com/ikatyang/tree-sitter-yaml" "v0.5.0"))))
+;; Emacs 31+ ships pinned grammar recipes for its built-in modes, and
+;; installs missing grammars when a file first needs them.
+(when (boundp 'treesit-enabled-modes)
+  (setopt treesit-auto-install-grammar 'always
+          treesit-enabled-modes
+          '(css-ts-mode elixir-ts-mode go-ts-mode go-mod-ts-mode heex-ts-mode
+            js-ts-mode json-ts-mode python-ts-mode rust-ts-mode toml-ts-mode
+            tsx-ts-mode typescript-ts-mode yaml-ts-mode))
+  ;; Emacs only remaps its own mode names, so cover the others we use
+  (dolist (remap '((js-mode . js-ts-mode)
+                   (js2-mode . js-ts-mode)
+                   (json-mode . json-ts-mode)
+                   (toml-mode . toml-ts-mode)))
+    (add-to-list 'major-mode-remap-alist remap)))
 
-
-(dolist (source treesit-language-source-alist)
-  (unless (treesit-ready-p (car source))
-    (treesit-install-language-grammar (car source))))
-
-;; When there's js-ts-mode, we also prefer it to js2-mode
-(sanityinc/remap-ts-mode 'js2-mode 'js-ts-mode 'javascript)
 (sanityinc/remap-ts-mode 'clojurescript-mode 'clojurescript-ts-mode 'clojure)
-;; (sanityinc/remap-ts-mode 'elixir-mode 'elixir-ts-mode 'elixir)
 
 ;; Default
 (setq treesit-font-lock-level 4)

@@ -3,7 +3,7 @@
 ;;; Code:
 
 (when (maybe-require-package 'go-ts-mode)
-  (add-to-list 'auto-mode-alist '("\\.go\\'" . go-ts-mode))
+  ;; Otherwise the built-in m2-mode claims go.mod
   (add-to-list 'auto-mode-alist '("/go\\.mod\\'" . go-mod-ts-mode))
   (reformatter-define go-format
     :program "goimports"
